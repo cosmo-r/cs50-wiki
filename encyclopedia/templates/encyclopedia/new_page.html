@@ -1,0 +1,28 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    New Page
+{% endblock %}
+
+
+{% block body %}
+    <div>
+        <form method="POST" action="{% url 'new_page' %}">
+            {% csrf_token %}
+            <div>
+                {% if error %}
+                    <p style="color: red">{{error}}</p>
+                {% endif %}
+                <h3>Enter your title</h3>
+                <input required name="title" type="text" placeholder="Write here">
+            </div>
+            <div>
+                <h3>Enter your text</h3>
+                <input required name="text" style="margin-bottom: 10px" type="text" placeholder="Write here">
+            </div>
+            <div>
+                <button type="submit">Submit and Save</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

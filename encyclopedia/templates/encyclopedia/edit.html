@@ -1,0 +1,18 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Edit Page
+{% endblock %}
+
+{% block body %}
+
+    <h1>Edit {{ title_name }}</h1>
+
+    <form method ="POST">
+        {% csrf_token %}
+        
+        <textarea name="text" rows="10" cols="50">{{ content }}</textarea>
+        <br>
+        <button type="submit">Save changes</button>
+    </form>
+{% endblock %}
